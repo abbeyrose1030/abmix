@@ -13,6 +13,7 @@ const letter = document.getElementById('letter');
 const subtitle = document.getElementById('subtitle');
 const track = document.getElementById('track');
 const fill = document.getElementById('fill');
+const playhead = document.getElementById('playhead');
 const elapsedEl = document.getElementById('elapsed');
 const totalEl = document.getElementById('total');
 const changeBtn = document.getElementById('change');
@@ -291,6 +292,7 @@ function renderTime() {
   totalEl.textContent = fmt(end);
   const ratio = end ? Math.min(1, Math.max(0, t / end)) : 0;
   fill.style.transform = `scaleX(${ratio})`;
+  playhead.style.left = `${ratio * 100}%`;
   track.setAttribute('aria-valuenow', String(Math.round(t)));
   track.setAttribute('aria-valuemax', String(Math.round(end)));
   track.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(end)}`);
@@ -301,7 +303,7 @@ function render() {
   setupEl.hidden = showingListen;
   listenEl.hidden = !showingListen;
   listenEl.dataset.playing = state.playing ? '1' : '0';
-  document.documentElement.style.setProperty('--mix', state.active === 'B' ? '#e7f08a' : '#f4f4f0');
+  document.documentElement.dataset.active = state.active;
 
   for (const side of ['A', 'B']) {
     const slot = slots[side];
@@ -610,6 +612,7 @@ for (const side of ['A', 'B']) {
 track.addEventListener('pointerdown', (event) => {
   if (!bothReady()) return;
   state.scrubbing = true;
+  track.classList.add('scrubbing');
   state.wasPlaying = state.playing;
   state.scrubTo = timeFromClientX(event.clientX);
   track.setPointerCapture(event.pointerId);
@@ -625,6 +628,7 @@ track.addEventListener('pointermove', (event) => {
 function endScrub(event) {
   if (!state.scrubbing) return;
   state.scrubbing = false;
+  track.classList.remove('scrubbing');
   const t = timeFromClientX(event.clientX);
   seekTo(t, state.wasPlaying);
 }
