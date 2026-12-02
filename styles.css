@@ -264,7 +264,8 @@ button {
 
 .actions {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 16px;
 }
 
 .actions button,
@@ -273,6 +274,25 @@ button {
   color: var(--dim);
   font-size: 13px;
 }
+
+#change { white-space: nowrap; }
+
+#play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+#play svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+.listen[data-playing="1"] .icon-play,
+.listen[data-playing="0"] .icon-pause { display: none; }
 
 .actions button:hover,
 .text:hover { color: var(--fg); }

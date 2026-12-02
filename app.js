@@ -321,7 +321,7 @@ function render() {
   const note = showingListen ? subtitleText() : '';
   subtitle.textContent = note;
   subtitle.classList.toggle('warn', lengthMismatch());
-  playBtn.textContent = state.playing ? 'Pause' : 'Play';
+  playBtn.setAttribute('aria-label', state.playing ? 'Pause' : 'Play');
   listenBtn.hidden = !(state.view === 'setup' && bothReady());
 
   const name = state.slots[state.active].fileName
